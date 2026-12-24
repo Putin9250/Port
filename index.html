@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sahil Kumar, work index</title>
+    <meta name="claude:search" content="Portfolio website for Sahil Kumar, a front-end developer, laid out like a design inspiration gallery. Visitors filter a grid of website screenshots by collection, type and tech stack, search it, and open each project into a detail view. Light grey gallery interface in the style of Awwwards, Mobbin or recent.design, with an about section, work history and a contact form." />
+    <meta
+      name="description"
+      content="Websites built and maintained by Sahil Kumar, a front-end developer in New Delhi. Filter by type and stack, open any project for details."
+    />
+    <meta name="theme-color" content="#EDEEF0" />
+    <meta property="og:title" content="Sahil Kumar, work index" />
+    <meta property="og:description" content="Storefronts, booking sites and business websites, built and maintained." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <!-- Loaded here, not from JavaScript, so the page never shows unstyled for a moment -->
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#grid">Skip to projects</a>
+
+    <!-- Phone header: brand and menu button -->
+    <header class="mbar">
+      <a class="brand" href="#top" data-scroll>
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>
+          <strong>Sahil Kumar</strong>
+          <span>Front-end developer</span>
+        </span>
+      </a>
+      <button type="button" class="menu-btn" data-menu-open aria-controls="rail" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </header>
+
+    <div class="shell">
+      <!-- ───────────── Rail (side panel on desktop, menu on phones) ───────────── -->
+      <div class="rail-scrim" data-menu-close hidden></div>
+      <aside class="rail" id="rail" aria-label="Browse" data-rail data-lenis-prevent>
+        <div class="rail-mhead">
+          <p>Menu</p>
+          <button type="button" class="btn btn--sm" data-menu-close>Close</button>
+        </div>
+        <a class="brand rail-brand" href="#top" data-scroll data-cursor="Back to top">
+          <span class="brand-mark" aria-hidden="true">SK</span>
+          <span>
+            <strong>Sahil Kumar</strong>
+            <span>Front-end developer</span>
+          </span>
+        </a>
+
+        <div class="rail-group">
+          <h2 class="rail-title" id="rail-browse">Browse</h2>
+          <div class="rail-list" role="group" aria-labelledby="rail-browse">
+            <button type="button" data-collection="all" aria-pressed="true" data-cursor="Show all work">All work <span data-count="all"></span></button>
+            <button type="button" data-collection="client" aria-pressed="false" data-cursor="Show client sites">Client sites <span data-count="client"></span></button>
+            <button type="button" data-collection="personal" aria-pressed="false" data-cursor="Show personal builds">Personal builds <span data-count="personal"></span></button>
+          </div>
+        </div>
+
+        <div class="rail-group">
+          <h2 class="rail-title" id="rail-stack">Stack</h2>
+          <div class="rail-list" role="group" aria-labelledby="rail-stack" data-stack-list></div>
+        </div>
+
+        <div class="rail-group rail-pages">
+          <h2 class="rail-title">On this page</h2>
+          <nav class="rail-list" aria-label="Sections" data-spy-nav>
+            <a href="#work" data-scroll data-cursor="Go to projects">Projects</a>
+            <a href="#about" data-scroll data-cursor="Go to about">About</a>
+            <a href="#experience" data-scroll data-cursor="Go to experience">Experience</a>
+            <a href="#contact" data-scroll data-cursor="Go to contact">Contact</a>
+            <a href="./Sahil-Kumar-Resume.pdf" target="_blank" rel="noopener" data-cursor="Open resume">Resume (PDF)</a>
+            <a class="rail-social" href="https://wa.me/919582586200?text=Hi%20Sahil%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" data-cursor="Chat on WhatsApp"><!--icon:whatsapp-line-->WhatsApp</a>
+            <a class="rail-social" href="https://www.linkedin.com/in/putin1/" target="_blank" rel="noopener" data-cursor="View LinkedIn"><!--icon:linkedin-box-line-->LinkedIn</a>
+          </nav>
+        </div>
+
+        <p class="rail-foot"><span class="live-dot" aria-hidden="true"></span>Open to web work</p>
+      </aside>
+
+      <!-- ───────────── Main ───────────── -->
+      <main class="main" id="top">
+        <header class="profile">
+          <div class="avatar" aria-hidden="true">SK</div>
+          <div class="profile-text">
+            <h1>Sahil Kumar</h1>
+            <p>
+              Front-end developer in New Delhi. I build storefronts and business websites,
+              and keep them working after launch.
+            </p>
+          </div>
+          <div class="profile-actions">
+            <a class="btn btn--ink" href="#contact" data-scroll>Get in touch</a>
+            <a class="btn" href="./Sahil-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
+          <dl class="profile-stats">
+            <div><dt>Projects</dt><dd data-count="all"></dd></div>
+            <div><dt>Client projects</dt><dd data-count="client"></dd></div>
+            <div><dt>Based in</dt><dd>New Delhi</dd></div>
+            <div><dt>Working at</dt><dd>The Night Marketer</dd></div>
+          </dl>
+        </header>
+
+        <div class="toolbar" data-toolbar>
+          <label class="search">
+            <span class="visually-hidden">Search projects</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+            <input type="search" placeholder="Search projects" data-search autocomplete="off" />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <div class="chips" role="group" aria-label="Type of site" data-kinds></div>
+          <p class="result-count" data-result-count aria-live="polite"></p>
+        </div>
+
+        <section class="grid-wrap" id="work" aria-label="Projects">
+          <ul class="grid" id="grid" data-grid>
+            <!--cards-->
+          </ul>
+          <div class="empty" data-empty hidden>
+            <p>No projects match these filters.</p>
+            <button type="button" class="btn" data-clear>Clear filters</button>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section class="block about" id="about">
+          <h2>About</h2>
+          <div class="about-body">
+            <p class="about-lede">
+              Most of my work is on sites that already have customers. I add what's needed,
+              fix what's broken, and leave the code cleaner than I found it.
+            </p>
+            <p>
+              I started with HTML and CSS at ITI Pusa, moved into React, and now work across
+              Shopify themes, Laravel and PHP at The Night Marketer. I'm studying political
+              science at Delhi University alongside it, and train MMA when I'm off-screen.
+            </p>
+          </div>
+          <dl class="skills">
+            <div><dt>Front end</dt><dd>React, Next.js, JavaScript, Tailwind CSS, SCSS, HTML, CSS</dd></div>
+            <div><dt>Storefronts</dt><dd>Shopify, Liquid</dd></div>
+            <div><dt>Back end</dt><dd>Node.js, Express, REST APIs, PHP, Laravel Blade</dd></div>
+            <div><dt>Data</dt><dd>MongoDB, MySQL, Strapi</dd></div>
+            <div><dt>Deploy</dt><dd>AWS, Vercel, Netlify, Render, Hostinger, GitHub Pages</dd></div>
+            <div><dt>Tools</dt><dd>Git, GitHub, Postman, Hoppscotch, Claude, ChatGPT</dd></div>
+          </dl>
+        </section>
+
+        <!-- Experience -->
+        <section class="block" id="experience">
+          <h2>Experience</h2>
+          <ol class="timeline">
+            <li>
+              <div class="tl-when">07/2026 to now</div>
+              <div>
+                <h3>Frontend Developer, The Night Marketer</h3>
+                <p>Shopify theme customisation, Laravel and PHP changes on live client sites, and cleaning up older code so it's easier to maintain.</p>
+              </div>
+            </li>
+            <li>
+              <div class="tl-when">12/2024 to 02/2025</div>
+              <div>
+                <h3>Field Associate Intern, Parahittech</h3>
+                <p>Kept survey and campaign data accurate, merged records from several sources, and wrote the daily reports.</p>
+              </div>
+            </li>
+            <li>
+              <div class="tl-when">03/2024 to 08/2024</div>
+              <div>
+                <h3>Cloud Practitioner Essentials, SourceFuse</h3>
+                <p>Hands-on with EC2, S3, RDS, IAM and Lambda, plus the basics of deployment, security and cost.</p>
+              </div>
+            </li>
+            <li>
+              <div class="tl-when">09/2023 to 03/2024</div>
+              <div>
+                <h3>Skill Saksham, Edunet Foundation with Microsoft</h3>
+                <p>An apprenticeship in workplace communication, teamwork and problem-solving.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="edu">
+            <p><strong>BA (Hons.) Political Science</strong>, Delhi University, 2023 to now</p>
+            <p><strong>Computer Operator and Programming Assistant</strong>, ITI Pusa, 2023 to 2024</p>
+            <p><strong>AWS Cloud Practitioner Essentials</strong>, AWS and NASSCOM</p>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="block contact" id="contact">
+          <h2>Contact</h2>
+          <div class="contact-grid">
+            <div class="contact-direct">
+              <p class="contact-lede">Tell me what you're building or what's broken. I usually reply within a day.</p>
+              <ul>
+                <li><span>Email</span><a href="mailto:uttamwebsolution@gmail.com" data-cursor="Write an email">uttamwebsolution@gmail.com</a></li>
+                <li><span>Phone</span><a href="tel:+919582586200" data-cursor="Call">+91 95825 86200</a></li>
+                <li><span>WhatsApp</span><a href="https://wa.me/919582586200?text=Hi%20Sahil%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" data-cursor="Chat on WhatsApp">Message on WhatsApp</a></li>
+                <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/putin1/" target="_blank" rel="noopener" data-cursor="View LinkedIn">linkedin.com/in/putin1</a></li>
+                <li><span>GitHub</span><a href="https://github.com/Putin9250" target="_blank" rel="noopener" data-cursor="View GitHub">github.com/Putin9250</a></li>
+              </ul>
+            </div>
+
+            <form class="contact-form" data-contact novalidate>
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="from_name" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="reply_to" type="email" autocomplete="email" required />
+              </div>
+              <div class="field field--wide">
+                <label for="f-phone">Phone <span>(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+              <div class="field field--wide">
+                <label for="f-message">What do you need?</label>
+                <textarea id="f-message" name="message" rows="5" required></textarea>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label for="f-company">Company</label>
+                <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="form-foot field--wide">
+                <button type="submit" class="btn btn--ink">Send message</button>
+                <p class="form-status" data-status role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </section>
+
+
+        <footer class="foot">
+          <div class="foot-top">
+            <div class="foot-brand">
+              <span class="brand-mark" aria-hidden="true">SK</span>
+              <div>
+                <strong>Sahil Kumar</strong>
+                <span>Front-end developer in New Delhi. Open to web work.</span>
+              </div>
+            </div>
+            <nav class="foot-links" aria-label="Contact and profiles">
+              <a href="mailto:uttamwebsolution@gmail.com" data-cursor="Write an email"><!--icon:mail-line-->Email</a>
+              <a href="https://wa.me/919582586200?text=Hi%20Sahil%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" data-cursor="Chat on WhatsApp"><!--icon:whatsapp-line-->WhatsApp</a>
+              <a href="https://www.linkedin.com/in/putin1/" target="_blank" rel="noopener" data-cursor="View LinkedIn"><!--icon:linkedin-box-line-->LinkedIn</a>
+              <a href="https://github.com/Putin9250" target="_blank" rel="noopener" data-cursor="View GitHub"><!--icon:github-line-->GitHub</a>
+              <a href="./Sahil-Kumar-Resume.pdf" target="_blank" rel="noopener" data-cursor="Open resume"><!--icon:file-text-line-->Resume</a>
+            </nav>
+          </div>
+          <div class="foot-bottom">
+            <span>© 2026 Sahil Kumar</span>
+            <a href="#top" data-scroll>Back to top<!--icon:arrow-up-line--></a>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- ───────────── Project view ───────────── -->
+    <div class="viewer" data-viewer hidden>
+      <div class="viewer-backdrop" data-close></div>
+      <div class="viewer-sheet" role="dialog" aria-modal="true" aria-labelledby="viewer-title" tabindex="-1" data-lenis-prevent data-sheet>
+        <div class="viewer-bar">
+          <button type="button" class="btn btn--sm" data-close>Close <kbd>Esc</kbd></button>
+          <p class="viewer-pos" data-pos></p>
+          <div class="viewer-nav">
+            <button type="button" class="btn btn--sm" data-step="-1" aria-label="Previous project">Previous</button>
+            <button type="button" class="btn btn--sm" data-step="1" aria-label="Next project">Next</button>
+          </div>
+        </div>
+        <div class="viewer-body" data-viewer-body></div>
+      </div>
+    </div>
+
+    <div class="cursor-label" data-cursor-label aria-hidden="true">Open project</div>
+
+    <!-- Phones: floating WhatsApp button -->
+    <a class="wa-float" href="https://wa.me/919582586200?text=Hi%20Sahil%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" aria-label="Message Sahil on WhatsApp"><!--icon:whatsapp-fill--></a>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
