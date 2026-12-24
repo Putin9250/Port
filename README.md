@@ -43,13 +43,20 @@ to the project's slug from `src/projects.js`, such as `ai-brain.png`.
 1. Push this folder to a GitHub repo, on the `main` branch.
 2. Repo Settings > Pages > Source: **GitHub Actions**.
 3. Repo Settings > Secrets and variables > Actions: add the three `VITE_EMAILJS_*` values as secrets.
-4. Push. `.github/workflows/deploy.yml` builds and publishes the site.
+4. Push. `.github/workflows/deploy.yml` builds and publishes the site (about a minute).
+   Before pushing, run `git pull` if anything was changed on GitHub.
 
-## Custom domain later
+## Live site and custom domain
 
-The build uses relative paths, so nothing in the code changes. Add a file `public/CNAME`
-containing only your domain (for example `sahilkumar.dev`), set the domain in
-Settings > Pages, and point your DNS at GitHub.
+The site is live at **https://www.uttamwebsolution.in/** (DNS at Hostinger).
+
+- `public/CNAME` holds the domain and is copied into every build.
+- Settings > Pages > Source must stay on **GitHub Actions**. If it's switched to
+  "Deploy from a branch", GitHub serves the unbuilt source files and the page breaks.
+- DNS: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153)
+  and a CNAME for `www` pointing to `putin9250.github.io`.
+- The build uses relative paths, so the same code works on the domain and at
+  putin9250.github.io/Port/.
 
 ## Where things are
 
